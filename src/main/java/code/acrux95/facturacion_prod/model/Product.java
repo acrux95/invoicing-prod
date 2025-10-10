@@ -7,13 +7,12 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "products")
-@Getter
 @Setter
+@Getter
 public class Product {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -22,10 +21,11 @@ public class Product {
     private String description;
     private BigDecimal price;
 
-    @Column(updatable = false)
+    @Column(updatable = false, name = "date_created", columnDefinition = "datetime")
     @CreationTimestamp
-    private LocalDateTime createdDate;
+    private LocalDateTime dateCreated;
     @UpdateTimestamp
-    private LocalDateTime updatedDate;
+    @Column(name = "date_updated", columnDefinition = "datetime")
+      private LocalDateTime dateUpdated;
 
 }
